@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front-Running Large Wallets on Hyperliquid</title>
+<meta name="description" content="Searching Hyperliquid's public fills for a large automated wallet with a predictable price impact: the wallets that seem to move prices are latency arbitrageurs trading on Binance's lead.">
+<meta name="author" content="Brener_0x">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../../assets/style.css?v=6">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script src="figures.js?v=1"></script>
+<script defer src="../../assets/charts.js?v=7"></script>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <a class="brand" href="../../">Brener_0x <span>/ research</span></a>
+  <a href="#cite">cite</a>
+</div></div>
+
+<main class="paper">
+
+<header>
+  <div class="kicker">Market microstructure · Hyperliquid · Front-running, part 1</div>
+  <h1>Front-Running Large Wallets on Hyperliquid</h1>
+  <p class="sub">I looked for a large automated wallet whose orders move the price in a way that can be predicted. The wallets that seemed to move prices turned out to be latency arbitrageurs: the price had already moved on Binance before they traded.</p>
+  <div class="byline"><span><b>Brener_0x</b></span><span>Research note No. 01</span><span>150 days of on-chain fills</span><span>11 figures + 8 supplementary</span></div>
+</header>
+
+<section class="abstract">
+  <div class="lbl">Abstract</div>
+  <p>Hyperliquid publishes every fill with the wallets on both sides. I ask whether this makes it possible to find a large automated wallet whose orders move the price, learn when it trades, and be positioned before it at a profit after fees. I ranked 670,872 wallets over 150 days by the price move that follows their fills. The taker bursts of automated wallets do move the price: once the bid-ask bias is removed, bursts sliced into six orders or more are followed by +10.2 to +14.5 bp at five minutes, and the move is still there at 30 minutes. Following them after their first orders leaves +1 to +3 bp, below fees, so the move would have to be anticipated. The 20 wallets that carry 57 % of the cumulative impact belong to 8 entities, the largest of which, a market maker with 28 sub-accounts, owns 8 of them. All 20 trade on Binance's lead: 0.2 seconds before their takes, Hyperliquid lags Binance in their direction by +1.66 to +16.49 bp (+5.44 bp on average, against &minus;0.05 bp at random instants), and their "impact" is Hyperliquid catching up. Across the 87 automated wallets with enough takes, the move left beyond Binance after five minutes has a median of &minus;0.23 bp, and none of 195 coins is led by Hyperliquid. On markets with no external reference, 25 of the 28 largest wallets measured follow another listing of the same asset. No wallet with an impact of its own was found and the approach was closed. The flow it left aside, the venue's native TWAP orders, is the subject of note No. 02.</p>
+</section>
+
+<div class="kpis">
+  <div><b>670,872</b><span>wallets ranked by price impact</span></div>
+  <div><b>57 %</b><span>of the impact in 20 wallets, owned by 8 entities</span></div>
+  <div class="neg"><b>20 / 20</b><span>trade on Binance's lead (+5.44 bp ahead)</span></div>
+  <div class="neg"><b>0 / 195</b><span>coins where Hyperliquid leads the price</span></div>
+</div>
+
+<nav class="toc">
+  <div class="lbl">Contents</div>
+  <ol>
+    <li><a href="#s1">Context and objective</a></li>
+    <li><a href="#s2">Data, notation and protocol</a></li>
+    <li><a href="#s3">Ranking 670,872 wallets</a></li>
+    <li><a href="#s4">A first impact, and its biases</a></li>
+    <li><a href="#s5">Following does not pay</a></li>
+    <li><a href="#s6">Who they are, and when they act</a></li>
+    <li><a href="#s7">They trade on Binance's lead</a></li>
+    <li><a href="#s8">Does anyone move the price?</a></li>
+    <li><a href="#s9">Markets without an external reference</a></li>
+    <li><a href="#s10">Conclusion</a></li>
+    <li><a href="#appx">Appendix</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1</span>Context and objective</h2>
+
+<h3>Front-running, and where the line is</h3>
+<p>In the regulatory sense, front-running means trading ahead of an order you know about because of a privileged position, typically a broker trading ahead of a client. It is illegal, and what makes it illegal is where the information comes from, not how good it is. On public blockchains the related practice, MEV, has become a race for block-level latency<sup><a href="#r10">10</a></sup>. Between the two sits a legitimate activity: anticipating a flow from public data, with no privileged access. I add one constraint of my own. I never push the price to trigger a flow (no stop hunting, no liquidation hunting); I only position ahead of a flow that will happen anyway.</p>
+
+<h3>Why Hyperliquid</h3>
+<p>Hyperliquid runs a fully on-chain limit order book. Since August 2025 each fill is published with both counterparties' addresses. On a traditional exchange the identity behind a flow is the best-protected piece of information; here it is a column in a public table. This note is the first of a series that asks how much such an observable flow is worth. It takes the most direct route: follow the wallets themselves.</p>
+
+<h3>Why large automated wallets</h3>
+<p>A large wallet run by a program follows rules. If its orders move the price, and if the conditions that trigger them can be read from public data, its impact becomes predictable, and whoever is in place before its first order collects that impact. Whether the wallet is informed<sup><a href="#r1">1</a></sup> does not matter for this purpose: a temporary impact can be harvested by leaving during its flow, a permanent one by holding after it. Size is relative: what moves a price is a wallet's flow compared with the depth of the market it trades, so a mid-sized wallet on a small perp counts as much as a whale on BTC.</p>
+
+<div class="result">
+  <div class="lbl">Objective</div>
+  Find an automated wallet whose own orders move the price by more than my costs, often enough to matter, and whose trading can be anticipated from information available before its first order.
+</div>
+
+<p>Three things had to hold at once: an impact larger than the round-trip cost (3 bp as a maker on both sides at the base fee tier, 6 bp with a taker exit), an impact that belongs to the wallet rather than to something it reacts to, and a trigger that can be learned. The study tests them in that order.</p>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2</span>Data, notation and protocol</h2>
+
+<h3>Data</h3>
+<p>The base data are raw node fills (<code>node_fills_by_block</code>): every trade with both wallets, coin, side, price, size, fee, the wallet's position before the fill, a <code>crossed</code> flag for the taker, the order id and, when present, a client order id. The analysis sample is five months, 2025-10, 2025-11, 2026-02, 2026-04 and 2026-05 (150 days). Five later months, 2026-06 to 2026-10, were kept sealed for an out-of-sample test of a frozen rule; since no rule was ever frozen on this approach, they were never read. Reference prices for Sections 7 to 9 are Binance USDT-margined futures trades (<code>aggTrades</code>) and Bybit USDT perpetual trades, both from their public daily files. Wallet roles and sub-account links come from Hyperliquid's public info endpoint.</p>
+
+<h3>Orders, bursts and size</h3>
+<p>An order is the set of fills of one order id. A burst is a run of orders from one wallet on one coin, on the same side, with less than 60 seconds between the end of one order and the start of the next (fixed before looking at results). A burst is a taker burst when at least half of its orders are taker orders, and it is sliced when it contains several orders. Size is relative to the market: a burst of notional \(Q\) on a coin whose average volume per minute that day is \(\bar V_{1m}\) has size</p>
+<div class="eq">\[ x \;=\; \frac{Q}{\bar V_{1m}} \quad \text{(minutes of volume)}. \]</div>
+
+<h3>Price moves</h3>
+<p>With \(s = +1\) for a buying burst and \(-1\) for a selling one, a move between two prices is signed in the wallet's direction,</p>
+<div class="eq">\[ m \;=\; s \cdot \Big(\frac{P_b}{P_a} - 1\Big) \times 10^4 \quad \text{(bp)}, \]</div>
+<p>and capped at &plusmn;500 bp against aberrant prints. The unbiased measure, used from Section 4 on, takes \(P_a\) as the last market trade before the wallet's first fill and \(P_b\) as the last market trade at the end of the burst plus a delay \(d\); neither price is one of the wallet's own fills. That move is what a trader positioned just before the first fill would have collected before costs. The net result of a position, with fee \(f\) per side, is</p>
+<div class="eq">\[ \pi \;=\; m \;-\; f_{\text{in}} \;-\; f_{\text{out}}, \qquad f = 1.5 \text{ bp (maker)}, \;\; 4.5 \text{ bp (taker)} \;\; \text{(perps, base tier)}. \]</div>
+
+<h3>Inference</h3>
+<p>Bursts on the same day are correlated, so the unit of inference is the day. With \(d_j\) the mean result of day \(j\) and \(D\) days, \(t = \bar d \,/\, (s_d/\sqrt{D})\). I use \(t \ge 3\) as the bar for a regular effect, the threshold suggested for data-mined factors<sup><a href="#r9">9</a></sup>. Each test in Sections 5, 7 and 9 had its question and criterion written before the computation; the screening steps of Sections 3 and 4 are descriptive and filter nothing out of the files.</p>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3</span>Ranking 670,872 wallets</h2>
+<p>I did not set thresholds in advance. Every (wallet, coin) pair was kept and described along five dimensions: its share of the coin's volume, its largest position against the coin's open interest, the price move after its fills, whether it looks automated, and known roles (TWAP users, vaults, liquidations). The core column is the excess move at five minutes: the dollar move of the price in the wallet's direction after its fills, minus what an average wallet on the same coin, with the same taker and maker mix, would have obtained on the same day, with a t statistic computed day by day.</p>
+<p>The 150 days hold 3,778,891 pairs, 670,872 wallets and 889 coins (2,569,229 pairs on perps, 651,811 on HIP-3 markets, 504,004 on spot). Nothing is dropped, but the funnel shows how thin the relevant set is: 93,179 pairs trade at least one million dollars, 6,710 of them also weigh at least 1 % of their coin's volume, 3,542 have a positive excess, 660 have \(t \ge 3\), 480 are present on at least 30 % of days, and 471 of those are automated.</p>
+<p>The largest excesses in dollars belong to manual wallets present on 1 to 19 % of days with a t around 1: large directional bets that worked, not a repeated flow. The regular ones are automated (client order ids on 100 % of fills, active 22 to 24 hours a day) and enormous, 5 to 13 % of the volume of BTC or ETH, but their excess per dollar is 0.3 to 3.2 bp, under a maker round trip.</p>
+<p>To read the 6,710 pairs that weigh on their market, I split them into classes. A wallet is a bot if at least half of its fills carry a client order id or if it is active at least 18 UTC hours per active day; bots are then split by the share of their volume taken as a taker. R1 (taker share below 30 %, market makers) has 2,604 pairs and 399 wallets, R2 (30 to 70 %, mixed) 1,458 pairs and 255 wallets, R3 (70 % and above, takers) 948 pairs and 255 wallets. Manual wallets are split by presence: 309 regular pairs and 1,391 occasional ones. I set the manual classes aside. An occasional wallet with a large excess (90th percentile 50.6 bp) is a bet, not a flow, and a human does not follow rules that can be learned. One by-product: 149 of the 153 pairs that trade mostly through Hyperliquid's native TWAP order are occasional manual wallets, humans executing a large size through the algorithm. That flow is the subject of note No. 02.</p>
+
+<figure class="fig" data-fig="fig01">
+  <figcaption><b>Figure 1.</b> Left: the screening funnel, displayed only (no pair is dropped from the file). Right: classes among the 6,710 pairs that weigh on their market; R are bots, M manual wallets.</figcaption>
+</figure>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4</span>A first impact, and its biases</h2>
+<p>For the 5,010 bot pairs (R1, R2, R3), I rebuilt every order and every burst over the 150 days, and first measured the move during the burst (first fill to last fill) and after it (last fill to the last trade of the minute one, five and 30 minutes later). The question at this stage was only whether these wallets move the market, by how much and from what size; filtering by fees, frequency and predictability came afterwards.</p>
+<p>Slicing made the impact. For taker bursts of at least half a minute of volume, a single order moved the price by +0.30 to +0.71 bp in total at five minutes, while bursts of six orders or more from R2 and R3 made +9.5 to +13.0 bp, with 57 to 63 % of them positive (Figure S1). The impact grew with size (Figure S2). The more a burst was sliced, the more the price moved during it, and then it seemed to come back by 1 to 3 bp.</p>
+<p>That last part was partly an artefact. The price after a burst was the last trade of a minute, on a random side of the book, while a taker's own last fill sits on the far side. The comparison therefore subtracts about half a spread from every taker's "after" move and adds it to every maker's. I re-read all the fills and measured the same bursts without the bias, from the last market trade before the first fill to the last market trade after the end.</p>
+<p>The impact of sliced taker bursts holds and is slightly larger: +10.42 bp (R2, 6 to 20 orders, daily t = 31.1), +10.24 bp (R2, more than 20), +11.38 bp (R3, 6 to 20, t = 29.0) and +14.52 bp (R3, more than 20) at five minutes, with 58 to 65 % of bursts positive. It is permanent: at 30 minutes the move is still +9.54 to +14.26 bp, and the reversal from one second to five minutes after the end is only &minus;1.92 to &minus;3.11 bp. A single taker order of the same size moves the price by +3.76 bp (R2) and +5.28 bp (R3), not +0.3 to +0.7: slicing multiplies the impact by two to three, it does not create it. Taker bursts from R1, the market makers, barely move anything (&minus;0.91 to +2.06 bp).</p>
+
+<figure class="fig" data-fig="fig02">
+  <figcaption><b>Figure 2.</b> Unbiased move by number of orders in the burst. Left: from the last trade before the first fill to five minutes after the end; taker bursts of R2 and R3 rise with slicing, maker bursts fall. Right: the move from one second to five minutes after the end, small next to the move itself.</figcaption>
+</figure>
+
+<p>Maker bursts tell the opposite story. In all 15 combinations of class and size, the price moves against a maker during its burst, more so the larger the burst, and R1 is crossed the most. Measured without bias, maker bursts of at least half a minute of volume lose &minus;7.53 to &minus;24.82 bp while they fill (72 to 80 % of them negative), and the rebound afterwards returns only +2.05 to +6.62 bp at five minutes and +2.44 to +8.98 bp at 30 minutes. Most of the move against them is permanent: the takers who cross them are better informed. This is adverse selection in the sense of Glosten and Milgrom<sup><a href="#r2">2</a></sup>, and its source appears in Section 7. Across the screen, the regular negative cells are concentrated in R1 maker bursts (988 cells at \(t \le -3\) against 268 at \(t \ge 3\); Figure S4), and the regular positive cells in R2 and R3 taker bursts. There is nothing to read in reverse: a maker that keeps losing is not a signal, it is the cost of quoting against faster traders.</p>
+
+<figure class="fig" data-fig="fig03">
+  <figcaption><b>Figure 3.</b> Maker bursts measured without bias. Left: the price moves against them while they fill, more for larger bursts. Right: the rebound after the end returns only a fraction of it.</figcaption>
+</figure>
+
+<p>The screen covers 25,735 cells (wallet, coin, size class of at least half a minute, taker or maker). At \(t \ge 3\), about one in 700 passes by chance, so about 35 would be expected; 1,975 pass with at least 20 active days and a positive mean. At \(t \ge 5\) there remain 493 pairs and 135 wallets, 250 of the pairs on perps (Figure S3). The impact is real and regular. The question is who it belongs to and whether it can be collected.</p>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5</span>Following does not pay</h2>
+<p>The simplest way to use an impact is to react to it, which needs no prediction: a wallet's order is public as soon as its block is. Two versions were tested, each against the base fees on perps (6 bp, a taker entry and a maker exit).</p>
+<p>The first follows very large single taker orders (at least two minutes of the coin's volume in one order id), entering at the last trade half a second after the order. The whole move exists, but it is inside the order: from the last trade before it to five minutes after, +4.87 to +12.39 bp on perps. What is left to a follower at five minutes is +0.20 to +1.63 bp on perps, +1.83 to +3.87 bp on HIP-3 markets and &minus;0.16 to +5.81 bp on spot, under fees everywhere (Figure S5). The t statistics are high on the most frequent class (7.3 for 578,022 R2 orders on perps), so the continuation is real, but it is worth 1 to 2 bp.</p>
+<p>The second follows a burst once its first orders are visible. A sliced burst is not instantaneous: the median R3 burst of 6 to 20 orders lasts 30.68 seconds, and R2's 44.75 seconds (Figure S6), which leaves time to see it start. An event is a burst seen at its \(k\)-th order, using nothing from the future: \(k\) same-side orders less than 60 seconds apart, at least half a minute of volume in total, and at least half of the \(k\) orders taken. The entry is the last trade half a second after order \(k\), the exit the last trade 60 seconds after the end of the burst, which is a usable rule since 60 seconds without an order is the burst's own definition of its end.</p>
+
+<figure class="fig" data-fig="fig04">
+  <figcaption><b>Figure 4.</b> Following a burst after its \(k\)-th order. Top: what a follower collects, with a 60-second and a five-minute exit, against perp fees. Bottom left: how much of the move had already happened at entry. Bottom right: how few bursts still have five orders to go.</figcaption>
+</figure>
+
+<p>Most of the push is gone by the time it can be seen. For R3 on perps, at \(k = 2\) the price has already moved +8.57 bp, and +2.42 bp remain to the exit (t = 20.9). For R2 on perps the remainder is +0.47 to +1.88 bp, on HIP-3 markets +1.2 to +2.4 bp. The best case, R3 on spot with \(k\) between 5 and 15, reaches +5.88 to +6.74 bp, before the spread a taker pays and the higher spot fees. Waiting makes it worse: R3 on perps keeps +2.68 bp at \(k = 5\), +1.44 at \(k = 15\) and &minus;0.36 at \(k = 30\), and entering two seconds after the order instead of half a second costs another 0.3 to 1.7 bp. Continuation is also rare at first: at \(k = 2\), only 5 to 17 % of bursts still make five more orders.</p>
+<p>That the first orders do most of the work is what the square-root law of impact predicts for a metaorder<sup><a href="#r8">8</a></sup>, and the market also re-prices from the first order on. The consequence was clear. An impact like this is collected before the wallet's first order or not at all, which means predicting when the wallet starts and in which direction. For a move of +8 bp on perps, being right about the start and the side has to happen at least 40 % of the time with maker fees on both sides (3 bp), and 75 % of the time with a taker entry (6 bp).</p>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6</span>Who they are, and when they act</h2>
+
+<h3>The impact is concentrated in a few algorithms</h3>
+<p>To choose which wallets to reverse-engineer, I ranked R2 and R3 by cumulative impact: the sum, over 150 days, of the unbiased five-minute move after each taker event of at least half a minute of volume, which is the number of opportunities times the mean move. Across 2,401 pairs and 408 wallets, the top 10 wallets carry 42.4 % of the positive cumulative impact and the top 20 carry 57.2 %, while the top 20 pairs carry only 11.3 %. One wallet runs on 10 to 85 coins, so the target is an algorithm rather than a coin. The first, a perp-only wallet on 39 altcoins, has 301,411 events at +9.75 bp on average, with a median event of 1,568 dollars. The move in basis points falls as the event size grows, so the largest moves sit on small events in thin markets, and anyone trading ahead of them could only use a fraction of the wallet's size.</p>
+
+<figure class="fig" data-fig="fig05">
+  <figcaption><b>Figure 5.</b> Left: share of the positive cumulative impact by wallet rank; the top 20 (red) carry 57 %. Right: each active (wallet, coin) pair, median event size against mean unbiased move at five minutes.</figcaption>
+</figure>
+
+<h3>The first wallet</h3>
+<p>The first wallet looked like the ideal case, so I described it before modelling it. Over 138 days it made 8,797,587 fills and 9,263.6 million dollars of notional on 50 coins. It is a market maker. It takes 61 % of its notional as a maker, at a rebate of &minus;0.30 bp, and the rest as a taker at 1.43 bp, about a third of the base taker fee. Its realised profit is +791,931 dollars net of fees (0.85 bp of notional), with 62 % of days positive. It carries inventory at all times (median absolute position 47,614 dollars, 90th percentile 837,876, maximum 8.4 million) and crosses zero in only 0.83 % of its fills. It is more often short altcoins and long BTC (64 % of the time), which looks like a hedge. The public info endpoint lists it as a sub-account of a master account with 28 sub-accounts.</p>
+<p>The 20 wallets of the ranking belong to 8 entities. Entity A, the master of the first wallet, owns 8 of them (ranks 1, 2, 3, 5, 8, 9, 15 and 17) and 31.3 % of the cumulative impact. B (60 sub-accounts) owns 4 and 6.8 %, C (50 sub-accounts) 3 and 4.1 %; the other five own one each. These are professional firms that run one sub-account per strategy or group of coins.</p>
+
+<h3>When the first wallet acts</h3>
+<p>I then modelled when it acts. Every five seconds on each coin it trades, the target is whether one of its taker events starts within the next 30 seconds, and the candidate variables are known at that instant: its own position, the time since its last fill and last event, recent moves of the coin and of BTC, recent volume and the hour. The base rate is 2.66 % of instants. It acts in clusters: 3.49 times the base rate within 26 seconds of its last event on the coin, 5.52 times when it has already made 23 events in the hour, 0.11 times after four quiet hours. It acts when the market moves hard, in either direction: 2.11 times the base rate in the decile of the largest five-minute falls and 2.05 times in the decile of the largest rises. Combining four conditions, it starts within 30 seconds 37.64 % of the time (14.16 times the base rate), but those instants are only 0.22 % of the time. The same holds across all R2 and R3 wallets: the move after their sliced bursts grows with how much the market moved in the five minutes before, from +6.87 and +8.23 bp in the calmest fifth to +14.54 and +17.79 bp in the most active (Figure S7).</p>
+
+<figure class="fig" data-fig="fig06">
+  <figcaption><b>Figure 6.</b> When the first wallet acts: lift of its event rate by decile of eight variables known at the instant. It acts in clusters, and when the market moves strongly up or down.</figcaption>
+</figure>
+
+<p>The direction is close to a coin flip. 59.0 % of its events reduce its position, the best single indicator; 55.8 % go the way BTC moved over the previous five minutes; and when it acts again within 60 seconds, the event goes the other way 65 % of the time. At best, 37.64 % on the timing times about 59 % on the side gives about 22 % of correct calls, half of what a maker round trip would need. A market maker that adjusts inventory when the market moves fast, in both directions and in clusters, suggested a simpler explanation for its "impact": it reacts to a price that moves somewhere else first.</p>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7</span>They trade on Binance's lead</h2>
+<p>The test was written before the computation. If the wallet reacts to a faster market, the reference price should move in its direction in the seconds before its take while Hyperliquid stays still. I took the two largest perp venues with simple public trade files, Binance (USDT-margined futures) and Bybit (USDT perpetuals), six of the first wallet's coins and five days, one per analysis month. For each of its 3,506 taker events and for 15,740 random instants on the same coins and days, I traced the last trade of each venue from 30 seconds before to five minutes after, in its direction. The anomalous gap is the reference minus Hyperliquid in its direction, minus the median gap of that coin on that day.</p>
+<p>The reference moves first. From two seconds to half a second before its first fill, Binance rises from +0.81 to +4.84 bp in its direction and Bybit from +0.82 to +5.22 bp, while Hyperliquid stays at &minus;0.20 bp. At 0.2 seconds before the take, Hyperliquid lags Binance by +5.16 bp and Bybit by +5.55 bp in its direction, positive in 70 % of cases, against +0.04 and +0.02 bp at random instants. The take fills that gap. Hyperliquid jumps +2.5 bp at once and catches up to +7.66 bp at five minutes, while the reference adds only about 2.4 bp after the take. The gap closes to +1.23 bp after five seconds, +0.45 bp after 30 seconds, and &minus;0.29 bp after five minutes.</p>
+
+<figure class="fig" data-fig="fig07">
+  <figcaption><b>Figure 7.</b> The first wallet's taker events. Left: mean path of Hyperliquid, Binance and Bybit around its first fill, against Hyperliquid at random instants; the references move first. Right: the anomalous gap between reference and Hyperliquid, which closes within seconds.</figcaption>
+</figure>
+
+<p>Split by how far Binance was ahead, 57 % of its takes (1,988) came when Binance was already +11.34 bp ahead and Hyperliquid had moved only +0.65 bp; Hyperliquid then made +12.60 bp in 30 seconds while Binance added +1.15 bp, and nothing more by five minutes (&minus;0.08 bp). That is latency arbitrage: buying Hyperliquid's stale price as soon as the reference has moved, the pattern documented across crypto venues by Makarov and Schoar<sup><a href="#r6">6</a></sup>, and the behaviour Brogaard, Hendershott and Riordan found for high-frequency takers on equities, who trade in the direction of permanent price changes<sup><a href="#r7">7</a></sup>. The other 30 % (1,040 takes) went against the reference, with Hyperliquid already beyond Binance in its direction (&minus;7.44 bp), and Hyperliquid then moved against the wallet. These look like inventory flows that pay the gap instead of taking it.</p>
+<p>I then ran the same test on all 20 wallets: for each, its four most active coins that have a Binance USDT perp, the same five days, Binance only since Bybit gave the same answer, 27,505 takes in all. Every wallet takes when Hyperliquid lags Binance. The mean gap at 0.2 seconds ranges from +1.66 to +16.49 bp in their direction, positive in 60 to 87 % of takes, against &minus;0.41 to +0.29 bp at random instants. With 95 % confidence intervals clustered by coin and day, every one of the 20 intervals lies above zero (Figure 8). The purest are two single-wallet entities with 81 % of their takes made more than 3 bp behind Binance. The least explained are the two wallets that trade tokenised stocks (41 % and 29 % of takes ahead), whose real reference is presumably the stock market rather than a Binance perp.</p>
+
+<figure class="fig" data-fig="key">
+  <figcaption><b>Figure 8.</b> For each of the 20 wallets that carry 57 % of the cumulative impact, how far Hyperliquid lagged Binance in the wallet's direction 0.2 seconds before its takes (bars, coloured by entity, with 95 % confidence intervals clustered by coin and day), against the same measure at random instants on the same coins and days (grey). All 20 intervals are above zero; on average Hyperliquid was 5.44 &plusmn; 0.52 bp behind.</figcaption>
+</figure>
+
+<p>The takes that go against Binance (13 to 39 % depending on the wallet) have no impact of their own either: after them, Hyperliquid moves against the wallet in 15 of the 20 cases (&minus;0.50 to &minus;12.95 bp at five minutes) and converges to Binance. So the five-minute "impact" of Section 4, measured on these coins, is mostly price discovery that happened on Binance, with Hyperliquid following half a second to a second later. The lag is a real edge, but these 8 firms collect it, equipped for speed, and anticipating them would mean being faster than they are on that same lag, a race of the kind Budish, Cramton and Shim describe<sup><a href="#r4">4</a></sup>. It also explains Section 4's makers: a resting order on Hyperliquid is picked off as soon as Binance moves, which is the toxic arbitrage of Foucault, Kozhan and Tham<sup><a href="#r5">5</a></sup>.</p>
+
+<figure class="fig" data-fig="fig08">
+  <figcaption><b>Figure 9.</b> The 20 wallets. Left: share of takes made when Binance was more than 3 bp ahead (arbitrage) or not ahead at all. Right: mean lag of Hyperliquid behind Binance just before their takes, against random instants.</figcaption>
+</figure>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8</span>Does anyone move the price?</h2>
+<p>The ranking might simply have selected arbitrageurs. The alternative was that no other wallet has a lasting impact on these coins at all. Before computing, I wrote down a prediction: on a coin with a larger reference market, arbitrageurs keep Hyperliquid's price on a leash, a wallet that pushes Hyperliquid alone is pulled back within seconds, and the only move that lasts is Binance's. Hence an own impact close to zero for every wallet on those coins.</p>
+<p>On two days, I took every taker event of every R2 and R3 pair on coins with a Binance perp on both days: 54,237 takes, 143 wallets, 195 coins. The own impact is how far Hyperliquid stays beyond Binance in the wallet's direction, 30 seconds and five minutes after the take. Among the 87 wallets with at least 30 takes, the median gap before the take is +4.74 bp, 69.0 % of wallets are above 3 bp (arbitrage) and 11.5 % at or below 1 bp. The own impact at five minutes has a median of &minus;0.23 bp, with nine wallets out of ten between &minus;2.83 and +1.13 bp, and a single wallet above 3 bp with \(t > 3\), on 62 takes and two coins. The large wallets that are not arbitrageurs leave nothing either: the largest of them, with 15,624 takes and 8.8 million dollars, has a gap of +0.12 bp and an own impact of +0.14 bp. By class, R3 takes come +6.05 bp behind Binance and Hyperliquid then moves +6.76 bp, R2 +2.57 and +3.10 bp; the own impact is &minus;0.09 and &minus;0.12 bp.</p>
+<p>Coin by coin, with the correlation of one-second returns of each venue against the other's previous second, Binance leads 177 coins, 18 show no clear leader (thinly traded coins with very weak correlations at one second) and none is led by Hyperliquid. This matches the information-share view of price discovery across venues<sup><a href="#r3">3</a></sup>: the price is formed where most of the trading is, and the other venue copies it. On a coin listed on Binance, a lasting own impact does not exist unless a flow is large enough to move Binance too. What is left are the markets with no external reference: 140 coins, 36.3 % of the R2 and R3 takes on those two days.</p>
+
+<figure class="fig" data-fig="fig09">
+  <figcaption><b>Figure 10.</b> Left: each wallet with at least 30 takes, lag of Hyperliquid behind Binance before its takes against its own impact at five minutes; arbitrageurs sit to the right, and nobody sits high. Right: which venue leads the price, coin by coin.</figcaption>
+</figure>
+
+<!-- 9 -->
+<h2 id="s9"><span class="n">9</span>Markets without an external reference</h2>
+<p>The last place where the approach could live is the set of markets with no external price. I first cleaned the universe: coins listed on Binance or Bybit at any point of the period were removed, as were bridged tokens that carry another asset's price (a bridged ETH is ETH) and staked HYPE, whose reference is the HYPE perp. That leaves 148 coins with 28.6 % of the cumulative impact of R2 and R3, mostly tokenised stocks and indices on HIP-3 markets, spot tokens native to Hyperliquid, and commodities listed by several HIP-3 deployers. Re-ranked over five months (1,997,035 takes, 258 wallets), the impact on those markets is real and it lasts: +4 to +8 bp at five minutes in every family, about the same at 30 minutes, and the same whether the stock market is open or closed (Figure S8).</p>
+<p>For the 30 largest wallets on that universe with a median take of at least 100 dollars, four coins each, five days, I tested whether their market lags another listing of the same asset: the same stock or commodity listed by another HIP-3 deployer, the perp for a spot token, and Binance's stock perps where they existed. 28 of them traded on those days, and 25 take when their market lags another listing, by +3.82 to +121.50 bp on average, with their market more than 3 bp behind in 50 to 95 % of their takes. Their move net of the other listing is negative for most of them. It is the same trade as in Section 7, between listings inside Hyperliquid this time.</p>
+
+<figure class="fig" data-fig="fig10">
+  <figcaption><b>Figure 11.</b> Markets without an external reference. Left: each wallet's move on its own market at five minutes, and what is left of it net of the other listing of the same asset. Right: lag of its market behind that listing before its takes against its own impact.</figcaption>
+</figure>
+
+<p>One exception remained: a wallet on a spot token native to Hyperliquid that followed none of the listings tested, with an impact of +25.4 bp over 14,372 takes on 148 days. Keeping the only one of 30 that passed a filter is a selection, and the filter had not tested every possible reference. So I wrote the test before running it, on five days that had not been used to pick the wallet: if a reference had moved more than 3 bp in its direction before more than half of its takes, and clearly more often than at random, it follows. The venue's own token had moved +15.03 bp in its direction in the 30 seconds before its takes, by more than 3 bp in 86.0 % of them against 33.6 % at random instants. It follows too, and with it the approach ran out of candidates.</p>
+
+<!-- 10 -->
+<h2 id="s10"><span class="n">10</span>Conclusion</h2>
+<p>The search found what it was built to find: large automated wallets after whose orders the price moves, regularly, by 10 to 15 bp. None of them causes that move. They trade when Hyperliquid lags another market, Binance for listed crypto assets, another listing of the same asset for stocks and commodities, the venue's own token for a native spot token, and the move that follows is Hyperliquid catching up. On a coin that has a larger reference market, no wallet was found with a lasting impact of its own, because arbitrageurs bring Hyperliquid back to the reference within seconds. The lag itself is a real edge, but it is consumed in half a second to a second by a handful of firms equipped for that race, and reacting after them leaves 1 to 3 bp, below fees.</p>
+<p>A few points carry beyond this study. Measuring an impact on the wallet's own fills, or on minute closes, mixes the spread into the result; the unbiased measure changed the sign of some conclusions (single orders do move the price) and not others. The question that decides whether an impact can be harvested is not its size but who it belongs to, and a lead-lag test against the reference market answers it in a few lines. A screen that ranks wallets by the move after their trades will mostly return the fastest traders, so its top should be explained before it is modelled.</p>
+<p>The approach was closed. What the ranking set aside in Section 3, humans executing a large size through Hyperliquid's native TWAP order, is a different kind of flow: forced, announced and signed, with no race to win to know it is coming. Note No. 02, <a href="../twap-front-running/">Front-Running TWAPs on Hyperliquid</a>, follows it.</p>
+
+<!-- appendix -->
+<h2 id="appx"><span class="n">A</span>Appendix</h2>
+
+<h3>A.1 Definitions (fixed before the measurements)</h3>
+<div class="tw"><table>
+<thead><tr><th>Object</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td>Sample</td><td>2025-10, 2025-11, 2026-02, 2026-04, 2026-05 (150 days); 2026-06 to 2026-10 sealed and never read</td></tr>
+<tr><td>Pair</td><td>(wallet, coin) over the 150 days; weighs on its market if it trades at least 1 million dollars and 1 % of the coin's volume</td></tr>
+<tr><td>Bot</td><td>At least 50 % of fills with a client order id, or at least 18 active UTC hours per active day</td></tr>
+<tr><td>Classes</td><td>R1 taker share &lt; 30 %, R2 30&ndash;70 %, R3 &ge; 70 % (bots); M1 present &ge; 30 % of days, M2 &lt; 30 % (manual)</td></tr>
+<tr><td>Order / burst</td><td>Fills of one order id / same-side orders of one wallet on one coin, &lt; 60 s between orders</td></tr>
+<tr><td>Size</td><td>Notional over the coin's average volume per minute that day; events kept from 0.5 minute, large single orders from 2 minutes</td></tr>
+<tr><td>Taker event</td><td>Burst or order with at least half of its orders taken</td></tr>
+<tr><td>Unbiased move</td><td>Last market trade before the first fill to last market trade at end + d, in the wallet's direction, capped at &plusmn;500 bp</td></tr>
+<tr><td>Cumulative impact</td><td>Sum over 150 days of the unbiased five-minute move after each taker event</td></tr>
+<tr><td>Anomalous gap</td><td>Reference minus Hyperliquid at \(t_0 - 0.2\) s in the wallet's direction, minus the coin's median gap that day</td></tr>
+<tr><td>Own impact</td><td>How far Hyperliquid stays beyond the reference in the wallet's direction at \(t_0\) + 30 s and + 5 min</td></tr>
+<tr><td>Costs</td><td>Perps, base tier: 1.5 bp maker, 4.5 bp taker per side</td></tr>
+</tbody></table></div>
+
+<h3>A.2 Tests, in order</h3>
+<div class="tw"><table>
+<thead><tr><th>Question</th><th class="num">Result</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Do bot taker bursts move the price (minute closes)?</td><td class="num">+9.5 to +13.0 bp, sliced</td><td><span class="mid">yes, biased</span></td></tr>
+<tr><td>Same, unbiased, at five and 30 minutes</td><td class="num">+10.24 to +14.52 / +9.54 to +14.26 bp</td><td><span class="ok">yes, permanent</span></td></tr>
+<tr><td>Do maker bursts carry information?</td><td class="num">&minus;7.53 to &minus;24.82 bp, rebound +2.05 to +6.62</td><td><span class="ko">no, adverse selection</span></td></tr>
+<tr><td>Follow a very large single taker order (+0.5 s, 5 min)</td><td class="num">+0.20 to +1.63 bp on perps</td><td><span class="ko">below fees</span></td></tr>
+<tr><td>Follow a burst after its \(k\)-th order</td><td class="num">&minus;0.36 to +2.68 bp on perps</td><td><span class="ko">below fees</span></td></tr>
+<tr><td>Concentration of the cumulative impact</td><td class="num">top 20 wallets 57.2 %, 8 entities</td><td>measured</td></tr>
+<tr><td>Predict when and how the first wallet acts</td><td class="num">37.64 % on timing, &asymp; 59 % on side</td><td><span class="ko">&asymp; 22 % &lt; 40 %</span></td></tr>
+<tr><td>Does the first wallet react to Binance or Bybit?</td><td class="num">gap +5.16 / +5.55 bp, 70 % &gt; 0</td><td><span class="ok">yes, latency arbitrage</span></td></tr>
+<tr class="hl"><td>Are all 20 wallets latency arbitrageurs?</td><td class="num">+1.66 to +16.49 bp, 20 / 20 above zero</td><td><span class="ok">yes</span></td></tr>
+<tr><td>Does any wallet keep an own impact on referenced coins?</td><td class="num">median &minus;0.23 bp, 1 / 87 above 3 bp</td><td><span class="ko">no</span></td></tr>
+<tr><td>Which venue leads, coin by coin</td><td class="num">Binance 177, none 18, Hyperliquid 0</td><td>measured</td></tr>
+<tr><td>Without an external reference: do wallets follow another listing?</td><td class="num">25 / 28</td><td><span class="ok">yes</span></td></tr>
+<tr class="hl"><td>Last candidate, fresh days: does it follow the venue's token?</td><td class="num">86.0 % of takes &gt; 3 bp before (random 33.6 %)</td><td><span class="ko">follows, approach closed</span></td></tr>
+</tbody></table></div>
+
+<h3>A.3 Multiple testing and limits</h3>
+<p>The screens of Sections 3 and 4 are many tests at once: 25,735 cells, of which about 35 would pass \(t \ge 3\) by chance against 1,975 observed, so the regularity of the impact is not a selection artefact. The tests that decided the outcome are few, 13 questions in the order above, each with its question written before the computation, and most of them were decided by margins far beyond \(t = 3\), the bar of Harvey, Liu and Zhu<sup><a href="#r9">9</a></sup>; with 13 tests a Bonferroni bound at the 5 % level corresponds to \(|t| \approx 3.1\). No trading rule was frozen, so no out-of-sample test was run and the sealed months stayed unread. The selection risk sits elsewhere: the top of a ranking is the upper tail of a distribution, which is why each candidate was explained (Sections 6 to 9) rather than modelled directly.</p>
+<ul>
+  <li>The lead-lag tests use samples: six coins and five days for the first wallet, four coins and five days for each of the 20, two days for the whole population, five days for the markets without a reference. With only four coin-day cells (ranks 15, 16 and 19), the clustered intervals of Figure 8 are optimistic.</li>
+  <li>Clocks are not aligned: Hyperliquid fills carry the block time, Binance and Bybit trades the exchange time, so an offset of 0.1 to 0.3 seconds is possible. It does not affect a gap that builds over 0.5 to 2 seconds.</li>
+  <li>Binance alone is the reference in Section 8; a wallet may follow OKX, Coinbase or the stock exchange itself, in which case some of its takes "against Binance" are ahead elsewhere.</li>
+  <li>Prices are last trades, not mid-quotes; each carries half a spread of noise. The unbiased measure removes the systematic part, not the noise.</li>
+  <li>The bot classes were defined on the same 150 days that are then analysed. They label, they do not select on outcomes.</li>
+  <li>Analysis months are not contiguous (nothing between 2025-11 and 2026-02, and no 2026-03).</li>
+</ul>
+
+<h3>A.4 Reproducibility</h3>
+<p>All inputs are public. Fills come from Hyperliquid's node data (<code>node_fills_by_block</code>, one record per fill with <code>user</code>, <code>coin</code>, <code>px</code>, <code>sz</code>, <code>side</code>, <code>time</code>, <code>startPosition</code>, <code>crossed</code>, <code>oid</code>, <code>fee</code> and, when present, <code>cloid</code>, <code>builder</code>, <code>twapId</code> and <code>liquidation</code>). Reference prices come from Binance's public daily <code>aggTrades</code> files (USDT-margined futures) and Bybit's public daily trade files (USDT perpetuals). Roles, sub-accounts, fees and fund movements come from the public info endpoint (<code>userRole</code>, <code>subAccounts</code>, <code>userFees</code>, <code>userNonFundingLedgerUpdates</code>), and spot token names from <code>spotMeta</code>. The derived tables are one row per (wallet, coin, day) with additive sums, one row per burst and per large order with the market prices around it, five-second bars per coin, and the taker events of the 20 wallets with Binance and Hyperliquid prices around them. The code that builds them and prints each number, one script per step in the order of the sections, is in <a href="https://github.com/Brener-0x/quant-research/tree/main/code/wallet-front-running">code/wallet-front-running</a>, with result tables that carry no wallet address in its <code>results/</code> folder.</p>
+
+<h3>References</h3>
+<ol class="endnotes">
+  <li id="r1">A. S. Kyle, "Continuous auctions and insider trading", <em>Econometrica</em> 53(6), 1985.</li>
+  <li id="r2">L. R. Glosten, P. R. Milgrom, "Bid, ask and transaction prices in a specialist market with heterogeneously informed traders", <em>Journal of Financial Economics</em> 14(1), 1985.</li>
+  <li id="r3">J. Hasbrouck, "One security, many markets: Determining the contributions to price discovery", <em>Journal of Finance</em> 50(4), 1995.</li>
+  <li id="r4">E. Budish, P. Cramton, J. Shim, "The high-frequency trading arms race: Frequent batch auctions as a market design response", <em>Quarterly Journal of Economics</em> 130(4), 2015.</li>
+  <li id="r5">T. Foucault, R. Kozhan, W. W. Tham, "Toxic arbitrage", <em>Review of Financial Studies</em> 30(4), 2017.</li>
+  <li id="r6">I. Makarov, A. Schoar, "Trading and arbitrage in cryptocurrency markets", <em>Journal of Financial Economics</em> 135(2), 2020.</li>
+  <li id="r7">J. Brogaard, T. Hendershott, R. Riordan, "High-frequency trading and price discovery", <em>Review of Financial Studies</em> 27(8), 2014.</li>
+  <li id="r8">J.-P. Bouchaud, J. Bonart, J. Donier, M. Gould, <em>Trades, Quotes and Prices: Financial Markets Under the Microscope</em>, Cambridge University Press, 2018.</li>
+  <li id="r9">C. R. Harvey, Y. Liu, H. Zhu, "... and the cross-section of expected returns", <em>Review of Financial Studies</em> 29(1), 2016.</li>
+  <li id="r10">P. Daian, S. Goldfeder, T. Kell, Y. Li, X. Zhao, I. Bentov, L. Breidenbach, A. Juels, "Flash Boys 2.0: Frontrunning in decentralized exchanges, miner extractable value, and consensus instability", <em>IEEE Symposium on Security and Privacy</em>, 2020.</li>
+</ol>
+
+<h3>Supplementary figures</h3>
+<details class="supp">
+  <summary>Show the 8 supplementary figures</summary>
+  <figure class="fig" data-fig="fig11"><figcaption><b>Figure S1.</b> First measurement on minute closes: move during the burst plus five minutes, and share of winning bursts, by number of orders. Dashed line: maker round-trip fee.</figcaption></figure>
+  <figure class="fig" data-fig="fig12"><figcaption><b>Figure S2.</b> First measurement by size, taker and maker bursts: move during the burst and over the following five minutes.</figcaption></figure>
+  <figure class="fig" data-fig="fig13"><figcaption><b>Figure S3.</b> Regular cells (wallet, coin, size) by market type and wallet count, as the day-by-day t threshold rises.</figcaption></figure>
+  <figure class="fig" data-fig="fig14"><figcaption><b>Figure S4.</b> Makers are crossed in every class and size; regular positive and negative cells by class and side; markout of bot fills on perps before fees.</figcaption></figure>
+  <figure class="fig" data-fig="fig15"><figcaption><b>Figure S5.</b> Following a very large single taker order, entry half a second after it, by exit horizon, class and market type, against perp fees.</figcaption></figure>
+  <figure class="fig" data-fig="fig16"><figcaption><b>Figure S6.</b> Median duration and median move of taker bursts by number of orders.</figcaption></figure>
+  <figure class="fig" data-fig="fig17"><figcaption><b>Figure S7.</b> Unbiased move after R2 and R3 taker bursts by the trend and by the size of the move over the five minutes before them.</figcaption></figure>
+  <figure class="fig" data-fig="fig18"><figcaption><b>Figure S8.</b> Markets without an external reference: impact of R2 and R3 takes by family and session, and wallet size against impact.</figcaption></figure>
+</details>
+
+<h3 id="cite">Cite</h3>
+<div class="cite">Brener_0x, "Front-Running Large Wallets on Hyperliquid", Research note No. 01,
+https://github.com/Brener-0x/quant-research
+
+@misc{brener0x_wallets,
+  author = {Brener\_0x},
+  title  = {Front-Running Large Wallets on Hyperliquid},
+  note   = {Research note No. 01},
+  url    = {https://github.com/Brener-0x/quant-research}
+}</div>
+<p class="note">Text and figures are released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: reuse is free with attribution to Brener_0x and a link to this page.</p>
+
+</main>
+
+<footer class="wrap foot">Brener_0x · quant research · <a href="../../">all papers</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</body>
+</html>

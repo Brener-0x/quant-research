@@ -1,6 +1,6 @@
 # Front-Running TWAPs on Hyperliquid: replication code
 
-Code for [Research note No. 01](../../papers/twap-front-running/). One script per step of the note, in the order of its
+Code for [Research note No. 02](../../papers/twap-front-running/). One script per step of the note, in the order of its
 sections; each script states its protocol (and, for pre-registered tests, its criterion) at the top and prints the
 numbers quoted in the note. Figures in the note are drawn from these outputs.
 
@@ -18,8 +18,8 @@ Frozen files in `data/`:
 
 - `coin_reference.csv`: for each Hyperliquid coin, its market type and whether it has an external reference market
   (Binance or Bybit USDT perp), with the Binance symbol.
-- `bar_coins.csv`: the coins covered by the in-sample 5-second volume bars. This list was inherited from an earlier study
-  of wallet activity; with `coin_reference.csv` it defines the 170 in-sample perps with an external reference.
+- `bar_coins.csv`: the coins covered by the in-sample 5-second volume bars. This list was inherited from the wallet study of
+  [note No. 01](../../papers/wallet-front-running/); with `coin_reference.csv` it defines the 170 in-sample perps with an external reference.
 - `universe_oos.csv`: the out-of-sample universe (every perp with an external reference, frozen before reading).
 - `max_leverage.csv`: maximum leverage per perp, used for the isolated-margin bound.
 

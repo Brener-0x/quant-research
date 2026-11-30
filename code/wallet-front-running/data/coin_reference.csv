@@ -1,0 +1,373 @@
+coin,base,family,binance,bybit,perp_hl,other_deployers,reference
+0G,0G,crypto perp,0GUSDT,0GUSDT,,0,external
+2Z,2Z,crypto perp,2ZUSDT,2ZUSDT,,0,external
+@1,HFUN,native spot,partial:FUNUSDT,,,0,partial
+@107,HYPE,native spot,HYPEUSDT,HYPEUSDT,HYPE,0,external
+@142,UBTC,native spot,BTCUSDT,BTCUSDT,,0,external
+@150,USDE,native spot,,USDEUSDT,,0,external
+@151,UETH,native spot,ETHUSDT,ETHUSDT,,0,external
+@153,FEUSD,native spot,,,,0,none
+@156,USOL,native spot,SOLUSDT,SOLUSDT,,0,external
+@162,UFART,native spot,FARTCOINUSDT,FARTCOINUSDT,FARTCOIN,0,external
+@166,USDT0,native spot,,,,0,none
+@174,ANON,native spot,,,,0,none
+@180,USDHL,native spot,,,,0,none
+@182,XAUT0,native spot,,,,0,none
+@184,HPENGU,native spot,PENGUUSDT,PENGUUSDT,PENGU,0,external
+@188,UPUMP,native spot,PUMPUSDT,,,0,external
+@193,UUUSPX,native spot,SPXUSDT,SPXUSDT,,0,external
+@194,UBONK,native spot,1000BONKUSDT,1000BONKUSDT,,0,external
+@198,WOULD,native spot,,,,0,none
+@206,UENA,native spot,ENAUSDT,ENAUSDT,,0,external
+@207,HYPE,native spot,HYPEUSDT,HYPEUSDT,HYPE,0,external
+@210,UXPL,native spot,XPLUSDT,XPLUSDT,,0,external
+@213,LINK0,native spot,,,,0,none
+@223,PUP,native spot,,,,0,none
+@227,AAVE0,native spot,,,,0,none
+@228,UDZ,native spot,,,,0,none
+@230,USDH,native spot,,,,0,none
+@231,UPHL,native spot,,,,0,none
+@232,HYPE,native spot,HYPEUSDT,HYPEUSDT,HYPE,0,external
+@233,UXPL,native spot,XPLUSDT,XPLUSDT,,0,external
+@234,UBTC,native spot,BTCUSDT,BTCUSDT,,0,external
+@235,UETH,native spot,ETHUSDT,ETHUSDT,,0,external
+@243,UMON,native spot,MONUSDT,partial:MONUSDT,,0,external
+@248,BZEC,native spot,,,,0,none
+@250,KHYPE,native spot,HYPEUSDT,HYPEUSDT,HYPE,0,external
+@254,KNTQ,native spot,,,,0,none
+@255,HYPE,native spot,HYPEUSDT,HYPEUSDT,HYPE,0,external
+@260,XMR1,native spot,,,,0,none
+@272,UZEC,native spot,ZECUSDT,ZECUSDT,,0,external
+@284,QONE,native spot,,,,0,none
+@286,HSEI,native spot,SEIUSDT,SEIUSDT,,0,external
+@304,LAMA,native spot,,,,0,none
+@305,BASED,native spot,partial:BASEDUSDT,partial:BASEDUSDT,,0,partial
+AAVE,AAVE,crypto perp,AAVEUSDT,AAVEUSDT,,0,external
+ACE,ACE,crypto perp,ACEUSDT,ACEUSDT,,0,external
+ADA,ADA,crypto perp,ADAUSDT,ADAUSDT,,0,external
+AERO,AERO,crypto perp,AEROUSDT,AEROUSDT,,0,external
+AI16Z,AI16Z,crypto perp,partial:AI16ZUSDT,partial:AI16ZUSDT,,0,partial
+AIXBT,AIXBT,crypto perp,AIXBTUSDT,AIXBTUSDT,,0,external
+ALGO,ALGO,crypto perp,ALGOUSDT,ALGOUSDT,,0,external
+ALT,ALT,crypto perp,ALTUSDT,ALTUSDT,,0,external
+ANIME,ANIME,crypto perp,ANIMEUSDT,ANIMEUSDT,,0,external
+APE,APE,crypto perp,APEUSDT,APEUSDT,,0,external
+APEX,APEX,crypto perp,,APEXUSDT,,0,external
+APT,APT,crypto perp,APTUSDT,APTUSDT,,0,external
+AR,AR,crypto perp,ARUSDT,ARUSDT,,0,external
+ARB,ARB,crypto perp,ARBUSDT,ARBUSDT,,0,external
+ARK,ARK,crypto perp,ARKUSDT,ARKUSDT,,0,external
+ASTER,ASTER,crypto perp,ASTERUSDT,ASTERUSDT,,0,external
+ATOM,ATOM,crypto perp,ATOMUSDT,ATOMUSDT,,0,external
+AVAX,AVAX,crypto perp,AVAXUSDT,AVAXUSDT,,0,external
+AVNT,AVNT,crypto perp,AVNTUSDT,AVNTUSDT,,0,external
+AXS,AXS,crypto perp,AXSUSDT,AXSUSDT,,0,external
+AZTEC,AZTEC,crypto perp,partial:AZTECUSDT,partial:AZTECUSDT,,0,partial
+BABY,BABY,crypto perp,BABYUSDT,BABYUSDT,,0,external
+BANANA,BANANA,crypto perp,BANANAUSDT,BANANAUSDT,,0,external
+BCH,BCH,crypto perp,BCHUSDT,BCHUSDT,,0,external
+BERA,BERA,crypto perp,BERAUSDT,BERAUSDT,,0,external
+BIGTIME,BIGTIME,crypto perp,BIGTIMEUSDT,BIGTIMEUSDT,,0,external
+BIO,BIO,crypto perp,BIOUSDT,BIOUSDT,,0,external
+BLAST,BLAST,crypto perp,,BLASTUSDT,,0,external
+BLUR,BLUR,crypto perp,BLURUSDT,BLURUSDT,,0,external
+BNB,BNB,crypto perp,BNBUSDT,BNBUSDT,,0,external
+BOME,BOME,crypto perp,BOMEUSDT,BOMEUSDT,,0,external
+BRETT,BRETT,crypto perp,BRETTUSDT,BRETTUSDT,,0,external
+BSV,BSV,crypto perp,BSVUSDT,BSVUSDT,,0,external
+BTC,BTC,crypto perp,BTCUSDT,BTCUSDT,,0,external
+CAKE,CAKE,crypto perp,CAKEUSDT,CAKEUSDT,,0,external
+CC,CC,crypto perp,partial:CCUSDT,partial:CCUSDT,,0,partial
+CELO,CELO,crypto perp,CELOUSDT,CELOUSDT,,0,external
+CFX,CFX,crypto perp,CFXUSDT,CFXUSDT,,0,external
+CHILLGUY,CHILLGUY,crypto perp,CHILLGUYUSDT,CHILLGUYUSDT,,0,external
+CHIP,CHIP,crypto perp,partial:CHIPUSDT,partial:CHIPUSDT,,0,partial
+COMP,COMP,crypto perp,COMPUSDT,COMPUSDT,,0,external
+CRV,CRV,crypto perp,CRVUSDT,CRVUSDT,,0,external
+DASH,DASH,crypto perp,DASHUSDT,DASHUSDT,,0,external
+DOGE,DOGE,crypto perp,DOGEUSDT,DOGEUSDT,,0,external
+DOOD,DOOD,crypto perp,DOODUSDT,DOODUSDT,,0,external
+DOT,DOT,crypto perp,DOTUSDT,DOTUSDT,,0,external
+DYDX,DYDX,crypto perp,DYDXUSDT,DYDXUSDT,,0,external
+DYM,DYM,crypto perp,DYMUSDT,DYMUSDT,,0,external
+EIGEN,EIGEN,crypto perp,EIGENUSDT,EIGENUSDT,,0,external
+ENA,ENA,crypto perp,ENAUSDT,ENAUSDT,,0,external
+ENS,ENS,crypto perp,ENSUSDT,ENSUSDT,,0,external
+ETC,ETC,crypto perp,ETCUSDT,ETCUSDT,,0,external
+ETH,ETH,crypto perp,ETHUSDT,ETHUSDT,,0,external
+ETHFI,ETHFI,crypto perp,ETHFIUSDT,ETHFIUSDT,,0,external
+FARTCOIN,FARTCOIN,crypto perp,FARTCOINUSDT,FARTCOINUSDT,,0,external
+FET,FET,crypto perp,FETUSDT,,,0,external
+FIL,FIL,crypto perp,FILUSDT,FILUSDT,,0,external
+FOGO,FOGO,crypto perp,partial:FOGOUSDT,partial:FOGOUSDT,,0,partial
+FTT,FTT,crypto perp,,,,0,none
+FXS,FXS,crypto perp,partial:FXSUSDT,partial:FXSUSDT,,0,partial
+GALA,GALA,crypto perp,GALAUSDT,GALAUSDT,,0,external
+GAS,GAS,crypto perp,GASUSDT,GASUSDT,,0,external
+GMT,GMT,crypto perp,GMTUSDT,GMTUSDT,,0,external
+GMX,GMX,crypto perp,GMXUSDT,GMXUSDT,,0,external
+GOAT,GOAT,crypto perp,GOATUSDT,GOATUSDT,,0,external
+GRASS,GRASS,crypto perp,GRASSUSDT,GRASSUSDT,,0,external
+GRIFFAIN,GRIFFAIN,crypto perp,GRIFFAINUSDT,GRIFFAINUSDT,,0,external
+HBAR,HBAR,crypto perp,HBARUSDT,HBARUSDT,,0,external
+HEMI,HEMI,crypto perp,HEMIUSDT,HEMIUSDT,,0,external
+HMSTR,HMSTR,crypto perp,HMSTRUSDT,HMSTRUSDT,,0,external
+HYPE,HYPE,crypto perp,HYPEUSDT,HYPEUSDT,,0,external
+HYPER,HYPER,crypto perp,HYPERUSDT,HYPERUSDT,,0,external
+ICP,ICP,crypto perp,ICPUSDT,ICPUSDT,,0,external
+IMX,IMX,crypto perp,IMXUSDT,IMXUSDT,,0,external
+INIT,INIT,crypto perp,INITUSDT,INITUSDT,,0,external
+INJ,INJ,crypto perp,INJUSDT,INJUSDT,,0,external
+IO,IO,crypto perp,IOUSDT,IOUSDT,,0,external
+IOTA,IOTA,crypto perp,IOTAUSDT,IOTAUSDT,,0,external
+IP,IP,crypto perp,IPUSDT,IPUSDT,,0,external
+JTO,JTO,crypto perp,JTOUSDT,JTOUSDT,,0,external
+JUP,JUP,crypto perp,JUPUSDT,JUPUSDT,,0,external
+KAITO,KAITO,crypto perp,KAITOUSDT,KAITOUSDT,,0,external
+KAS,KAS,crypto perp,KASUSDT,KASUSDT,,0,external
+LAUNCHCOIN,LAUNCHCOIN,crypto perp,,partial:LAUNCHCOINUSDT,,0,partial
+LAYER,LAYER,crypto perp,LAYERUSDT,,,0,external
+LDO,LDO,crypto perp,LDOUSDT,LDOUSDT,,0,external
+LINEA,LINEA,crypto perp,LINEAUSDT,LINEAUSDT,,0,external
+LINK,LINK,crypto perp,LINKUSDT,LINKUSDT,,0,external
+LIT,LIT,crypto perp,partial:LITUSDT,partial:LITUSDT,,0,partial
+LTC,LTC,crypto perp,LTCUSDT,LTCUSDT,,0,external
+MANTA,MANTA,crypto perp,MANTAUSDT,MANTAUSDT,,0,external
+MAV,MAV,crypto perp,MAVUSDT,MAVUSDT,,0,external
+MAVIA,MAVIA,crypto perp,MAVIAUSDT,MAVIAUSDT,,0,external
+ME,ME,crypto perp,MEUSDT,MEUSDT,,0,external
+MEGA,MEGA,crypto perp,partial:MEGAUSDT,partial:MEGAUSDT,,0,partial
+MELANIA,MELANIA,crypto perp,MELANIAUSDT,MELANIAUSDT,,0,external
+MEME,MEME,crypto perp,MEMEUSDT,MEMEUSDT,,0,external
+MERL,MERL,crypto perp,MERLUSDT,MERLUSDT,,0,external
+MET,MET,crypto perp,METUSDT,METUSDT,,0,external
+MEW,MEW,crypto perp,MEWUSDT,MEWUSDT,,0,external
+MINA,MINA,crypto perp,MINAUSDT,MINAUSDT,,0,external
+MNT,MNT,crypto perp,,MNTUSDT,,0,external
+MON,MON,crypto perp,MONUSDT,partial:MONUSDT,,0,external
+MOODENG,MOODENG,crypto perp,MOODENGUSDT,MOODENGUSDT,,0,external
+MORPHO,MORPHO,crypto perp,MORPHOUSDT,MORPHOUSDT,,0,external
+MOVE,MOVE,crypto perp,MOVEUSDT,MOVEUSDT,,0,external
+NEAR,NEAR,crypto perp,NEARUSDT,NEARUSDT,,0,external
+NEO,NEO,crypto perp,NEOUSDT,NEOUSDT,,0,external
+NIL,NIL,crypto perp,NILUSDT,NILUSDT,,0,external
+NOT,NOT,crypto perp,NOTUSDT,NOTUSDT,,0,external
+NXPC,NXPC,crypto perp,NXPCUSDT,NXPCUSDT,,0,external
+OM,OM,crypto perp,partial:OMUSDT,partial:OMUSDT,,0,partial
+ONDO,ONDO,crypto perp,ONDOUSDT,ONDOUSDT,,0,external
+OP,OP,crypto perp,OPUSDT,OPUSDT,,0,external
+ORDI,ORDI,crypto perp,ORDIUSDT,ORDIUSDT,,0,external
+PAXG,PAXG,crypto perp,PAXGUSDT,PAXGUSDT,,0,external
+PENDLE,PENDLE,crypto perp,PENDLEUSDT,PENDLEUSDT,,0,external
+PENGU,PENGU,crypto perp,PENGUUSDT,PENGUUSDT,,0,external
+PEOPLE,PEOPLE,crypto perp,PEOPLEUSDT,PEOPLEUSDT,,0,external
+PNUT,PNUT,crypto perp,PNUTUSDT,PNUTUSDT,,0,external
+POL,POL,crypto perp,POLUSDT,POLUSDT,,0,external
+POLYX,POLYX,crypto perp,POLYXUSDT,POLYXUSDT,,0,external
+POPCAT,POPCAT,crypto perp,POPCATUSDT,POPCATUSDT,,0,external
+PROMPT,PROMPT,crypto perp,PROMPTUSDT,PROMPTUSDT,,0,external
+PROVE,PROVE,crypto perp,PROVEUSDT,PROVEUSDT,,0,external
+PUMP,PUMP,crypto perp,PUMPUSDT,,,0,external
+PURR,PURR,crypto perp,,,,0,none
+PURR/USDC,PURR,native spot,,,PURR,0,HL perp
+PYTH,PYTH,crypto perp,PYTHUSDT,PYTHUSDT,,0,external
+RENDER,RENDER,crypto perp,RENDERUSDT,RENDERUSDT,,0,external
+RESOLV,RESOLV,crypto perp,RESOLVUSDT,RESOLVUSDT,,0,external
+REZ,REZ,crypto perp,REZUSDT,REZUSDT,,0,external
+RSR,RSR,crypto perp,RSRUSDT,RSRUSDT,,0,external
+RUNE,RUNE,crypto perp,RUNEUSDT,RUNEUSDT,,0,external
+S,S,crypto perp,SUSDT,SUSDT,,0,external
+SAGA,SAGA,crypto perp,SAGAUSDT,SAGAUSDT,,0,external
+SAND,SAND,crypto perp,SANDUSDT,SANDUSDT,,0,external
+SCR,SCR,crypto perp,SCRUSDT,SCRUSDT,,0,external
+SEI,SEI,crypto perp,SEIUSDT,SEIUSDT,,0,external
+SKR,SKR,crypto perp,partial:SKRUSDT,partial:SKRUSDT,,0,partial
+SKY,SKY,crypto perp,SKYUSDT,SKYUSDT,,0,external
+SNX,SNX,crypto perp,SNXUSDT,SNXUSDT,,0,external
+SOL,SOL,crypto perp,SOLUSDT,SOLUSDT,,0,external
+SOPH,SOPH,crypto perp,SOPHUSDT,SOPHUSDT,,0,external
+SPX,SPX,crypto perp,SPXUSDT,SPXUSDT,,0,external
+STABLE,STABLE,crypto perp,partial:STABLEUSDT,partial:STABLEUSDT,,0,partial
+STBL,STBL,crypto perp,STBLUSDT,STBLUSDT,,0,external
+STRK,STRK,crypto perp,STRKUSDT,STRKUSDT,,0,external
+STX,STX,crypto perp,STXUSDT,STXUSDT,,0,external
+SUI,SUI,crypto perp,SUIUSDT,SUIUSDT,,0,external
+SUPER,SUPER,crypto perp,SUPERUSDT,SUPERUSDT,,0,external
+SUSHI,SUSHI,crypto perp,SUSHIUSDT,SUSHIUSDT,,0,external
+SYRUP,SYRUP,crypto perp,SYRUPUSDT,SYRUPUSDT,,0,external
+TAO,TAO,crypto perp,TAOUSDT,TAOUSDT,,0,external
+TIA,TIA,crypto perp,TIAUSDT,TIAUSDT,,0,external
+TNSR,TNSR,crypto perp,TNSRUSDT,TNSRUSDT,,0,external
+TON,TON,crypto perp,TONUSDT,TONUSDT,,0,external
+TRB,TRB,crypto perp,TRBUSDT,TRBUSDT,,0,external
+TRUMP,TRUMP,crypto perp,TRUMPUSDT,TRUMPUSDT,,0,external
+TRX,TRX,crypto perp,TRXUSDT,TRXUSDT,,0,external
+TST,TST,crypto perp,TSTUSDT,,,0,external
+TURBO,TURBO,crypto perp,TURBOUSDT,1000TURBOUSDT,,0,external
+UMA,UMA,crypto perp,UMAUSDT,UMAUSDT,,0,external
+UNI,UNI,crypto perp,UNIUSDT,UNIUSDT,,0,external
+USTC,USTC,crypto perp,USTCUSDT,USTCUSDT,,0,external
+USUAL,USUAL,crypto perp,USUALUSDT,USUALUSDT,,0,external
+VINE,VINE,crypto perp,partial:VINEUSDT,VINEUSDT,,0,external
+VIRTUAL,VIRTUAL,crypto perp,VIRTUALUSDT,VIRTUALUSDT,,0,external
+VVV,VVV,crypto perp,VVVUSDT,VVVUSDT,,0,external
+W,W,crypto perp,WUSDT,WUSDT,,0,external
+WCT,WCT,crypto perp,WCTUSDT,WCTUSDT,,0,external
+WIF,WIF,crypto perp,WIFUSDT,WIFUSDT,,0,external
+WLD,WLD,crypto perp,WLDUSDT,WLDUSDT,,0,external
+WLFI,WLFI,crypto perp,WLFIUSDT,WLFIUSDT,,0,external
+XAI,XAI,crypto perp,XAIUSDT,XAIUSDT,,0,external
+XLM,XLM,crypto perp,XLMUSDT,XLMUSDT,,0,external
+XMR,XMR,crypto perp,XMRUSDT,XMRUSDT,,0,external
+XPL,XPL,crypto perp,XPLUSDT,XPLUSDT,,0,external
+XRP,XRP,crypto perp,XRPUSDT,XRPUSDT,,0,external
+YGG,YGG,crypto perp,YGGUSDT,YGGUSDT,,0,external
+YZY,YZY,crypto perp,,partial:YZYUSDT,,0,partial
+ZEC,ZEC,crypto perp,ZECUSDT,ZECUSDT,,0,external
+ZEN,ZEN,crypto perp,ZENUSDT,ZENUSDT,,0,external
+ZEREBRO,ZEREBRO,crypto perp,ZEREBROUSDT,ZEREBROUSDT,,0,external
+ZETA,ZETA,crypto perp,ZETAUSDT,ZETAUSDT,,0,external
+ZK,ZK,crypto perp,ZKUSDT,ZKUSDT,,0,external
+ZORA,ZORA,crypto perp,ZORAUSDT,ZORAUSDT,,0,external
+ZRO,ZRO,crypto perp,ZROUSDT,ZROUSDT,,0,external
+cash:AMZN,AMZN,"HIP-3 stocks, indices",partial:AMZNUSDT,partial:AMZNUSDT,,1,partial
+cash:CAR,CAR,"HIP-3 stocks, indices",,,,0,none
+cash:EWY,EWY,"HIP-3 stocks, indices",partial:EWYUSDT,partial:EWYUSDT,,1,partial
+cash:GOLD,GOLD,"HIP-3 commodities, FX",,,,3,other deployer
+cash:GOOGL,GOOGL,"HIP-3 stocks, indices",partial:GOOGLUSDT,partial:GOOGLUSDT,,2,partial
+cash:HOOD,HOOD,"HIP-3 stocks, indices",partial:HOODUSDT,partial:HOODUSDT,,1,partial
+cash:INTC,INTC,"HIP-3 stocks, indices",partial:INTCUSDT,partial:INTCUSDT,,1,partial
+cash:KWEB,KWEB,"HIP-3 stocks, indices",,,,0,none
+cash:META,META,"HIP-3 stocks, indices",partial:METAUSDT,partial:METAUSDT,,1,partial
+cash:MSFT,MSFT,"HIP-3 stocks, indices",partial:MSFTUSDT,partial:MSFTUSDT,,1,partial
+cash:NVDA,NVDA,"HIP-3 stocks, indices",partial:NVDAUSDT,partial:NVDAUSDT,,3,partial
+cash:SILVER,SILVER,"HIP-3 commodities, FX",,,,3,other deployer
+cash:TSLA,TSLA,"HIP-3 stocks, indices",partial:TSLAUSDT,partial:TSLAUSDT,,3,partial
+cash:USA500,USA500,"HIP-3 stocks, indices",,,,1,other deployer
+cash:WTI,WTI,"HIP-3 commodities, FX",,,,0,none
+flx:COIN,COIN,"HIP-3 stocks, indices",partial:COINUSDT,partial:COINUSDT,,1,partial
+flx:COPPER,COPPER,"HIP-3 commodities, FX",partial:COPPERUSDT,,,1,partial
+flx:CRCL,CRCL,"HIP-3 stocks, indices",partial:CRCLUSDT,partial:CRCLUSDT,,1,partial
+flx:GAS,GAS,"HIP-3 commodities, FX",GASUSDT,GASUSDT,,0,external
+flx:GOLD,GOLD,"HIP-3 commodities, FX",,,,3,other deployer
+flx:NVDA,NVDA,"HIP-3 stocks, indices",partial:NVDAUSDT,partial:NVDAUSDT,,3,partial
+flx:OIL,OIL,"HIP-3 commodities, FX",,,,0,none
+flx:PALLADIUM,PALLADIUM,"HIP-3 commodities, FX",,,,1,other deployer
+flx:PLATINUM,PLATINUM,"HIP-3 commodities, FX",,,,1,other deployer
+flx:SILVER,SILVER,"HIP-3 commodities, FX",,,,3,other deployer
+flx:TSLA,TSLA,"HIP-3 stocks, indices",partial:TSLAUSDT,partial:TSLAUSDT,,3,partial
+flx:USA500,USA500,"HIP-3 stocks, indices",,,,1,other deployer
+flx:XMR,XMR,"HIP-3 stocks, indices",XMRUSDT,XMRUSDT,,1,external
+hyna:1000PEPE,1000PEPE,"HIP-3 stocks, indices",1000PEPEUSDT,1000PEPEUSDT,,0,external
+hyna:ADA,ADA,HIP-3 crypto,ADAUSDT,ADAUSDT,,0,external
+hyna:BASED,BASED,"HIP-3 stocks, indices",partial:BASEDUSDT,partial:BASEDUSDT,,0,partial
+hyna:BCH,BCH,"HIP-3 stocks, indices",BCHUSDT,BCHUSDT,,0,external
+hyna:BNB,BNB,HIP-3 crypto,BNBUSDT,BNBUSDT,,0,external
+hyna:BTC,BTC,HIP-3 crypto,BTCUSDT,BTCUSDT,,0,external
+hyna:DOGE,DOGE,HIP-3 crypto,DOGEUSDT,DOGEUSDT,,0,external
+hyna:ENA,ENA,HIP-3 crypto,ENAUSDT,ENAUSDT,,0,external
+hyna:ETH,ETH,HIP-3 crypto,ETHUSDT,ETHUSDT,,0,external
+hyna:FARTCOIN,FARTCOIN,HIP-3 crypto,FARTCOINUSDT,FARTCOINUSDT,,0,external
+hyna:HYPE,HYPE,HIP-3 crypto,HYPEUSDT,HYPEUSDT,,0,external
+hyna:IP,IP,"HIP-3 stocks, indices",IPUSDT,IPUSDT,,0,external
+hyna:LIGHTER,LIGHTER,"HIP-3 stocks, indices",,,,0,none
+hyna:LINK,LINK,HIP-3 crypto,LINKUSDT,LINKUSDT,,0,external
+hyna:PUMP,PUMP,HIP-3 crypto,PUMPUSDT,,,0,external
+hyna:SOL,SOL,HIP-3 crypto,SOLUSDT,SOLUSDT,,0,external
+hyna:SUI,SUI,HIP-3 crypto,SUIUSDT,SUIUSDT,,0,external
+hyna:XMR,XMR,"HIP-3 stocks, indices",XMRUSDT,XMRUSDT,,1,external
+hyna:XPL,XPL,"HIP-3 stocks, indices",XPLUSDT,XPLUSDT,,0,external
+hyna:XRP,XRP,HIP-3 crypto,XRPUSDT,XRPUSDT,,0,external
+hyna:ZEC,ZEC,"HIP-3 stocks, indices",ZECUSDT,ZECUSDT,,0,external
+kBONK,kBONK,crypto perp,1000BONKUSDT,1000BONKUSDT,,0,external
+kFLOKI,kFLOKI,crypto perp,1000FLOKIUSDT,1000FLOKIUSDT,,0,external
+kLUNC,kLUNC,crypto perp,1000LUNCUSDT,1000LUNCUSDT,,0,external
+kNEIRO,kNEIRO,crypto perp,NEIROUSDT,,,0,external
+kPEPE,kPEPE,crypto perp,1000PEPEUSDT,1000PEPEUSDT,,0,external
+kSHIB,kSHIB,crypto perp,1000SHIBUSDT,,,0,external
+km:AAPL,AAPL,"HIP-3 stocks, indices",partial:AAPLUSDT,partial:AAPLUSDT,,1,partial
+km:BABA,BABA,"HIP-3 stocks, indices",partial:BABAUSDT,partial:BABAUSDT,,1,partial
+km:BMNR,BMNR,"HIP-3 stocks, indices",,partial:BMNRUSDT,,0,partial
+km:EUR,EUR,"HIP-3 commodities, FX",,,,1,other deployer
+km:GOLD,GOLD,"HIP-3 commodities, FX",,,,3,other deployer
+km:GOOGL,GOOGL,"HIP-3 stocks, indices",partial:GOOGLUSDT,partial:GOOGLUSDT,,2,partial
+km:MU,MU,"HIP-3 stocks, indices",partial:MUUSDT,partial:MUUSDT,,1,partial
+km:NVDA,NVDA,"HIP-3 stocks, indices",partial:NVDAUSDT,partial:NVDAUSDT,,3,partial
+km:PLTR,PLTR,"HIP-3 stocks, indices",partial:PLTRUSDT,partial:PLTRUSDT,,1,partial
+km:SILVER,SILVER,"HIP-3 commodities, FX",,,,3,other deployer
+km:SMALL2000,SMALL2000,"HIP-3 stocks, indices",,,,0,none
+km:TSLA,TSLA,"HIP-3 stocks, indices",partial:TSLAUSDT,partial:TSLAUSDT,,3,partial
+km:US500,US500,"HIP-3 stocks, indices",,,,0,none
+km:USENERGY,USENERGY,"HIP-3 stocks, indices",,,,0,none
+km:USOIL,USOIL,"HIP-3 commodities, FX",,,,0,none
+km:USTECH,USTECH,"HIP-3 stocks, indices",,,,0,none
+para:AVGO,AVGO,"HIP-3 stocks, indices",partial:AVGOUSDT,partial:AVGOUSDT,,0,partial
+para:OTHERS,OTHERS,"HIP-3 stocks, indices",,,,0,none
+para:TOTAL2,TOTAL2,"HIP-3 stocks, indices",,,,0,none
+vntl:BIOTECH,BIOTECH,"HIP-3 stocks, indices",,,,0,none
+vntl:DEFENSE,DEFENSE,"HIP-3 stocks, indices",,,,0,none
+vntl:ENERGY,ENERGY,"HIP-3 stocks, indices",,,,0,none
+vntl:INFOTECH,INFOTECH,"HIP-3 stocks, indices",,,,0,none
+vntl:MAG7,MAG7,"HIP-3 stocks, indices",,,,0,none
+vntl:NUCLEAR,NUCLEAR,"HIP-3 stocks, indices",,,,0,none
+vntl:ROBOT,ROBOT,"HIP-3 stocks, indices",,,,0,none
+vntl:SEMIS,SEMIS,"HIP-3 stocks, indices",,,,0,none
+xyz:AAPL,AAPL,"HIP-3 stocks, indices",partial:AAPLUSDT,partial:AAPLUSDT,,1,partial
+xyz:AMD,AMD,"HIP-3 stocks, indices",partial:AMDUSDT,,,0,partial
+xyz:AMZN,AMZN,"HIP-3 stocks, indices",partial:AMZNUSDT,partial:AMZNUSDT,,1,partial
+xyz:ARM,ARM,"HIP-3 stocks, indices",,partial:ARMUSDT,,0,partial
+xyz:BABA,BABA,"HIP-3 stocks, indices",partial:BABAUSDT,partial:BABAUSDT,,1,partial
+xyz:BB,BB,"HIP-3 stocks, indices",BBUSDT,BBUSDT,,0,external
+xyz:BIRD,BIRD,"HIP-3 stocks, indices",,,,0,none
+xyz:BRENTOIL,BRENTOIL,"HIP-3 commodities, FX",,,,0,none
+xyz:CBRS,CBRS,"HIP-3 stocks, indices",,,,0,none
+xyz:CL,CL,"HIP-3 commodities, FX",partial:CLUSDT,partial:CLUSDT,,0,partial
+xyz:COIN,COIN,"HIP-3 stocks, indices",partial:COINUSDT,partial:COINUSDT,,1,partial
+xyz:COPPER,COPPER,"HIP-3 commodities, FX",partial:COPPERUSDT,,,1,partial
+xyz:COST,COST,"HIP-3 stocks, indices",,,,0,none
+xyz:CRCL,CRCL,"HIP-3 stocks, indices",partial:CRCLUSDT,partial:CRCLUSDT,,1,partial
+xyz:CRWV,CRWV,"HIP-3 stocks, indices",,partial:CRWVUSDT,,0,partial
+xyz:DKNG,DKNG,"HIP-3 stocks, indices",,,,0,none
+xyz:DRAM,DRAM,"HIP-3 stocks, indices",,,,0,none
+xyz:EUR,EUR,"HIP-3 commodities, FX",,,,1,other deployer
+xyz:EWJ,EWJ,"HIP-3 stocks, indices",partial:EWJUSDT,partial:EWJUSDT,,0,partial
+xyz:EWY,EWY,"HIP-3 stocks, indices",partial:EWYUSDT,partial:EWYUSDT,,1,partial
+xyz:GME,GME,"HIP-3 stocks, indices",,,,0,none
+xyz:GOLD,GOLD,"HIP-3 commodities, FX",,,,3,other deployer
+xyz:GOOGL,GOOGL,"HIP-3 stocks, indices",partial:GOOGLUSDT,partial:GOOGLUSDT,,2,partial
+xyz:HIMS,HIMS,"HIP-3 stocks, indices",,,,0,none
+xyz:HOOD,HOOD,"HIP-3 stocks, indices",partial:HOODUSDT,partial:HOODUSDT,,1,partial
+xyz:HYUNDAI,HYUNDAI,"HIP-3 stocks, indices",,,,0,none
+xyz:INTC,INTC,"HIP-3 stocks, indices",partial:INTCUSDT,partial:INTCUSDT,,1,partial
+xyz:JP225,JP225,"HIP-3 stocks, indices",,,,0,none
+xyz:JPY,JPY,"HIP-3 commodities, FX",,,,0,none
+xyz:LITE,LITE,"HIP-3 stocks, indices",partial:LITEUSDT,partial:LITEUSDT,,0,partial
+xyz:LLY,LLY,"HIP-3 stocks, indices",,partial:LLYUSDT,,0,partial
+xyz:META,META,"HIP-3 stocks, indices",partial:METAUSDT,partial:METAUSDT,,1,partial
+xyz:MRVL,MRVL,"HIP-3 stocks, indices",partial:MRVLUSDT,partial:MRVLUSDT,,0,partial
+xyz:MSFT,MSFT,"HIP-3 stocks, indices",partial:MSFTUSDT,partial:MSFTUSDT,,1,partial
+xyz:MSTR,MSTR,"HIP-3 stocks, indices",partial:MSTRUSDT,partial:MSTRUSDT,,0,partial
+xyz:MU,MU,"HIP-3 stocks, indices",partial:MUUSDT,partial:MUUSDT,,1,partial
+xyz:NATGAS,NATGAS,"HIP-3 commodities, FX",partial:NATGASUSDT,,,0,partial
+xyz:NFLX,NFLX,"HIP-3 stocks, indices",,,,0,none
+xyz:NVDA,NVDA,"HIP-3 stocks, indices",partial:NVDAUSDT,partial:NVDAUSDT,,3,partial
+xyz:ORCL,ORCL,"HIP-3 stocks, indices",partial:ORCLUSDT,partial:ORCLUSDT,,0,partial
+xyz:PALLADIUM,PALLADIUM,"HIP-3 commodities, FX",,,,1,other deployer
+xyz:PLATINUM,PLATINUM,"HIP-3 commodities, FX",,,,1,other deployer
+xyz:PLTR,PLTR,"HIP-3 stocks, indices",partial:PLTRUSDT,partial:PLTRUSDT,,1,partial
+xyz:PURRDAT,PURRDAT,"HIP-3 stocks, indices",,,,0,none
+xyz:RIVN,RIVN,"HIP-3 stocks, indices",,,,0,none
+xyz:RKLB,RKLB,"HIP-3 stocks, indices",,,,0,none
+xyz:SILVER,SILVER,"HIP-3 commodities, FX",,,,3,other deployer
+xyz:SKHX,SKHX,"HIP-3 stocks, indices",,,,0,none
+xyz:SMSN,SMSN,"HIP-3 stocks, indices",,,,0,none
+xyz:SNDK,SNDK,"HIP-3 stocks, indices",partial:SNDKUSDT,partial:SNDKUSDT,,0,partial
+xyz:SP500,SP500,"HIP-3 stocks, indices",,,,0,none
+xyz:SPCX,SPCX,"HIP-3 stocks, indices",,,,0,none
+xyz:TSLA,TSLA,"HIP-3 stocks, indices",partial:TSLAUSDT,partial:TSLAUSDT,,3,partial
+xyz:TSM,TSM,"HIP-3 stocks, indices",partial:TSMUSDT,partial:TSMUSDT,,0,partial
+xyz:URNM,URNM,"HIP-3 stocks, indices",,,,0,none
+xyz:USAR,USAR,"HIP-3 stocks, indices",partial:USARUSDT,,,0,partial
+xyz:XLE,XLE,"HIP-3 stocks, indices",,,,0,none
+xyz:XYZ100,XYZ100,"HIP-3 stocks, indices",,,,0,none
+xyz:ZM,ZM,"HIP-3 stocks, indices",,,,0,none

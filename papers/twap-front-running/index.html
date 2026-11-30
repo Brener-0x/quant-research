@@ -14,7 +14,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 <script src="figures.js?v=6"></script>
-<script defer src="../../assets/charts.js?v=6"></script>
+<script defer src="../../assets/charts.js?v=7"></script>
 </head>
 <body>
 
@@ -26,10 +26,10 @@
 <main class="paper">
 
 <header>
-  <div class="kicker">Market microstructure · Hyperliquid</div>
+  <div class="kicker">Market microstructure · Hyperliquid · Front-running, part 2</div>
   <h1>Front-Running TWAPs on Hyperliquid</h1>
   <p class="sub">A forced, public and signed order flow. The alpha was real and held out of sample; it then decayed month after month as other wallets learned to trade the same flow.</p>
-  <div class="byline"><span><b>Brener_0x</b></span><span>Research note No. 01</span><span>303 days of on-chain fills</span><span>11 figures + 15 supplementary</span></div>
+  <div class="byline"><span><b>Brener_0x</b></span><span>Research note No. 02</span><span>303 days of on-chain fills</span><span>11 figures + 15 supplementary</span></div>
 </header>
 
 <section class="abstract">
@@ -73,7 +73,7 @@
 <p>Hyperliquid runs a fully on-chain limit order book. Since August 2025 each fill is published with both counterparties' addresses, and order actions are visible in the blocks. On a traditional exchange the identity behind a flow is the best-protected piece of information; here it is a column in a public table, which makes the venue a good place to ask how much an observable flow is worth.</p>
 
 <h3>Why TWAPs</h3>
-<p>The first approach was to reverse-engineer large automated wallets. I classified 670,872 wallets over 150 days. Some large automated wallets do move the price with their bursts (+10 to +14 bp at five minutes once biases are removed), but following them never cleared fees, for a structural reason: all of the 20 largest trade on Binance's lead. Their flow was catch-up arbitrage of a price formed elsewhere, not information to anticipate, and that approach was closed.</p>
+<p>The first approach, reported in <a href="../wallet-front-running/">note No. 01</a>, was to reverse-engineer large automated wallets. I classified 670,872 wallets over 150 days. Some large automated wallets do move the price with their bursts (+10 to +14 bp at five minutes once biases are removed), but following them never cleared fees, for a structural reason: all of the 20 largest trade on Binance's lead. Their flow was catch-up arbitrage of a price formed elsewhere, not information to anticipate, and that approach was closed.</p>
 <p>A TWAP has what those wallets lacked. The algorithm has to keep hitting the book every 30 seconds until it is done or cancelled, it trades one side only, always as a taker, and part of its future is public from the start: direction and wallet from the first slice, size and duration from the order action. Knowing what is coming does not require winning a latency race.</p>
 
 <div class="result">
@@ -87,7 +87,7 @@
 <h2 id="s2"><span class="n">2</span>Data, notation and protocol</h2>
 
 <h3>Data</h3>
-<p>The base data are raw node fills (<code>node_fills_by_block</code>): every trade with both wallets, side, price, size and fee, plus a <code>twapId</code> on algorithmic children. The in-sample period is five months, 2025-10, 2025-11, 2026-02, 2026-04 and 2026-05 (150 days). The out-of-sample period, 2026-06 to 2026-10 (153 days), was stored and not read until the model was frozen. In sample, the universe is a fixed list of 170 perps with an external reference, inherited from the earlier wallet study (Section 1), since the 5-second volume bars behind the weight were built for the coins of that study only; out of sample it is every perp with an external reference (Section 9). Global volume comes from Binance 5-minute klines, perpetual and spot. TWAP announcements (size, duration, send time, final status) come from the public <code>twapHistory</code> endpoint. Appendix A.4 lists the sources and the table layout.</p>
+<p>The base data are raw node fills (<code>node_fills_by_block</code>): every trade with both wallets, side, price, size and fee, plus a <code>twapId</code> on algorithmic children. The in-sample period is five months, 2025-10, 2025-11, 2026-02, 2026-04 and 2026-05 (150 days). The out-of-sample period, 2026-06 to 2026-10 (153 days), was stored and not read until the model was frozen. In sample, the universe is a fixed list of 170 perps with an external reference, inherited from the earlier wallet study (Section 1 and note No. 01), since the 5-second volume bars behind the weight were built for the coins of that study only; out of sample it is every perp with an external reference (Section 9). Global volume comes from Binance 5-minute klines, perpetual and spot. TWAP announcements (size, duration, send time, final status) come from the public <code>twapHistory</code> endpoint. Appendix A.4 lists the sources and the table layout.</p>
 
 <h3>Prices and returns</h3>
 <p>Two price notions are kept apart. For the shape of a price path I use the median price of non-TWAP taker trades in 10-second bars, so that the TWAP is never measured against its own fills. For execution I use prices actually paid: the best level of the first real taker order on my side after the decision time, which includes the spread. With \(s = +1\) for a buying TWAP and \(-1\) for a selling one, the signed move over a horizon \(h\) is</p>
@@ -338,13 +338,13 @@
 </details>
 
 <h3 id="cite">Cite</h3>
-<div class="cite">Brener_0x, "Front-Running TWAPs on Hyperliquid", Research note No. 01,
+<div class="cite">Brener_0x, "Front-Running TWAPs on Hyperliquid", Research note No. 02,
 https://github.com/Brener-0x/quant-research
 
 @misc{brener0x_twap,
   author = {Brener\_0x},
   title  = {Front-Running TWAPs on Hyperliquid},
-  note   = {Research note No. 01},
+  note   = {Research note No. 02},
   url    = {https://github.com/Brener-0x/quant-research}
 }</div>
 <p class="note">Text and figures are released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: reuse is free with attribution to Brener_0x and a link to this page.</p>

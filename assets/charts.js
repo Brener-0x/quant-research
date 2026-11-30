@@ -151,6 +151,14 @@
             el("title", {}, hit).textContent = `95 % CI: ${fmt(s.lo[i])} to ${fmt(s.hi[i])}`;
           });
           if (s.n) legend.push({ n: s.n, c: col, k: "l" });
+        } else if (s.t === "pts") {
+          const cols = Array.isArray(s.c) ? s.c : null, rad = Math.max(1.6, Math.min(4, s.r || 2.5));
+          for (let i = 0; i < s.x.length; i++) {
+            const xv = s.x[i], yv = s.y[i];
+            if (xv === null || yv === null || (ax.xs === "log" && xv <= 0) || (ax.ys === "log" && yv <= 0)) continue;
+            el("circle", { cx: sxx(xv), cy: syy(yv), r: rad, fill: cols ? cols[i] : col, opacity: Math.min(0.85, op) }, gp);
+          }
+          if (s.n && !s.n.startsWith("_")) legend.push({ n: s.n, c: col, k: "b" });
         } else if (s.t === "poly") {
           const d = s.x.map((xv, i) => (i ? "L" : "M") + sxx(xv).toFixed(1) + " " + syy(s.y[i]).toFixed(1)).join("") + "Z";
           el("path", { d, fill: col, opacity: Math.min(0.55, op), stroke: "none" }, gp);

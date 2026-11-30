@@ -6,7 +6,8 @@ comes.
 
 | # | Note |
 |---|------|
-| 01 | [Front-Running TWAPs on Hyperliquid](papers/twap-front-running/) |
+| 01 | [Front-Running Large Wallets on Hyperliquid](papers/wallet-front-running/) |
+| 02 | [Front-Running TWAPs on Hyperliquid](papers/twap-front-running/) |
 
 Site: served by GitHub Pages from the repository root (`index.html`).
 
@@ -18,6 +19,6 @@ Text and figures: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reu
 ## Cite
 
 ```
-Brener_0x, "Front-Running TWAPs on Hyperliquid", Research note No. 01,
+Brener_0x, "Front-Running Large Wallets on Hyperliquid", Research note No. 01,
 https://github.com/Brener-0x/quant-research
 ```
